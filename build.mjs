@@ -234,7 +234,10 @@ function page(key) {
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#0c1626">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" href="/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/style.css">
@@ -384,6 +387,18 @@ mkdirSync('docs/pt', { recursive: true })
 writeFileSync('docs/index.html', page('en'))
 writeFileSync('docs/pt/index.html', page('pt'))
 writeFileSync('docs/.nojekyll', '')
+writeFileSync(
+  'docs/site.webmanifest',
+  JSON.stringify({
+    name: 'Marden Melo',
+    short_name: 'Marden Melo',
+    start_url: '/',
+    display: 'browser',
+    background_color: '#0c1626',
+    theme_color: '#0c1626',
+    icons: [192, 512].map((size) => ({ src: `/icon-${size}.png`, sizes: `${size}x${size}`, type: 'image/png', purpose: 'any maskable' })),
+  }),
+)
 writeFileSync('docs/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`)
 writeFileSync(
   'docs/sitemap.xml',
