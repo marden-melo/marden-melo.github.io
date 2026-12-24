@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marden Melo: descubra o que quebra antes do seu usuário</title>
+  <meta name="description" content="Onze ferramentas grátis e de código aberto para testar no seu computador o que costuma falhar só em produção: pedido perdido, pagamento repetido, serviço que não responde.">
+  <link rel="canonical" href="https://marden-melo.github.io/pt/">
+  <link rel="alternate" hreflang="en" href="https://marden-melo.github.io/">
+  <link rel="alternate" hreflang="pt-BR" href="https://marden-melo.github.io/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://marden-melo.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://marden-melo.github.io/pt/">
+  <meta property="og:title" content="Marden Melo: descubra o que quebra antes do seu usuário">
+  <meta property="og:description" content="Onze ferramentas grátis e de código aberto para testar no seu computador o que costuma falhar só em produção: pedido perdido, pagamento repetido, serviço que não responde.">
+  <meta property="og:image" content="https://marden-melo.github.io/img/social-pt.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0c1626">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="/js/page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="/pt/"><i></i>marden melo</a>
+      <nav><a href="#como-usar">Como usar</a><a href="#ferramentas">Ferramentas</a><a href="#telas">Telas</a><a href="#resultados">Resultados</a><a href="#perguntas">Perguntas</a></nav>
+      <div class="actions">
+        <a class="language" href="/" lang="en" hreflang="en">English</a>
+        <a class="button" href="https://github.com/marden-melo"><span>Ver no </span>GitHub</a>
+        <details class="menu"><summary aria-label="Menu"><i></i></summary><div><a href="#como-usar">Como usar</a><a href="#ferramentas">Ferramentas</a><a href="#telas">Telas</a><a href="#resultados">Resultados</a><a href="#perguntas">Perguntas</a><a href="/" lang="en" hreflang="en">English</a></div></details>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="open">
+      <div class="wrap">
+        <div>
+          <p class="status">Onze ferramentas, grátis e de código aberto</p>
+          <h1>Descubra o que quebra antes do seu usuário.</h1>
+        </div>
+        <div>
+          <p>Pedido perdido no deploy, pagamento avisado duas vezes, serviço que nunca responde. Cada sala deste prédio provoca um problema desses no seu computador e mostra o que o seu sistema faz.</p>
+          <p class="buttons"><a class="button" href="#ferramentas">Escolher uma ferramenta</a><a class="button ghost" href="#como-usar">Ver como usar</a></p>
+        </div>
+      </div>
+      <div class="stage" data-scene="night" role="group" aria-label="Prédio com uma sala para cada ferramenta">
+        <div class="view">
+          <picture>
+            <source media="(max-width: 900px)" srcset="/img/scene-small.webp" width="750" height="760">
+            <img src="/img/scene.webp" width="2400" height="1040" alt="" fetchpriority="high">
+          </picture>
+        </div>
+        <div class="rooms"><button type="button" data-room="lastorders" aria-pressed="false">lastorders</button><button type="button" data-room="daylater" aria-pressed="false">daylater</button><button type="button" data-room="whoknows" aria-pressed="false">whoknows</button><button type="button" data-room="hangup" aria-pressed="false">hangup</button><button type="button" data-room="kyberscope" aria-pressed="false">kyberscope</button><button type="button" data-room="onhold" aria-pressed="false">onhold</button><button type="button" data-room="upsertmany" aria-pressed="false">upsertmany</button><button type="button" data-room="maquininha" aria-pressed="false">maquininha</button><button type="button" data-room="pagou" aria-pressed="false">pagou</button><button type="button" data-room="cnpj-com-letra" aria-pressed="false">cnpj-com-letra</button><button type="button" data-room="notinha" aria-pressed="false">notinha</button></div>
+        <div class="light"><button type="button" data-light="night" aria-pressed="true">Noite</button><button type="button" data-light="day" aria-pressed="false">Dia</button></div>
+        <div class="card">
+          <p class="card-name">lastorders</p>
+          <p class="card-question" aria-live="polite"></p>
+          <div>
+            <a class="button" href="#lastorders">Ver a ferramenta</a>
+            <button type="button" class="step" data-step="-1" aria-label="Sala anterior"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.500 4.500 7 10l5.500 5.500"/></svg></button>
+            <button type="button" class="step" data-step="1" aria-label="Próxima sala"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 4.500 13 10l-5.500 5.500"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band line">
+      <div class="wrap split">
+        <div>
+          <p class="tag"><span>01</span> O que é</p>
+          <h2>Uma sala para cada coisa que dá errado.</h2>
+          <p class="text">Sou Marden Melo, desenvolvedor em Minas Gerais. Faço sistemas com pagamento, agentes de IA e aplicativos, e estes são os problemas que costumam aparecer só depois que tudo está no ar. Fiz uma ferramenta para cada um.</p>
+        </div>
+        <div class="rows"><div><h3>Funciona com o sistema rodando</h3><p>Elas testam o seu sistema de verdade, em vez de só ler o código.</p></div><div><h3>Diz onde está o problema</h3><p>O resultado mostra o que falhou e, sempre que dá, o arquivo, o campo ou a correção.</p></div><div><h3>Você pode abrir e conferir</h3><p>O código está todo no GitHub, com licença MIT.</p></div></div>
+      </div>
+    </section>
+
+    <section class="band chalk" id="como-usar">
+      <div class="wrap">
+        <p class="tag"><span>02</span> Como usar</p>
+        <h2>Da dúvida à correção, em quatro passos.</h2>
+        <ol class="steps"><li><h3>Escolha a sala</h3><p>Comece pelo problema que mais preocupa você hoje.</p></li><li><h3>Rode um comando</h3><p>A maioria começa com npx, sem instalar nada no projeto.</p></li><li><h3>Leia o resultado</h3><p>Ele cabe na tela e diz o que aconteceu com o seu sistema.</p></li><li><h3>Corrija e repita</h3><p>Rode de novo e veja o problema sumir.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="band" id="ferramentas">
+      <div class="wrap">
+        <p class="tag"><span>03</span> As ferramentas</p>
+        <h2>O que acontece quando…</h2>
+        <p class="text">Escolha a pergunta. O resultado ao lado é de verdade, às vezes encurtado.</p>
+        <div class="tools">
+          <div role="tablist" aria-orientation="vertical" aria-label="As ferramentas"><button type="button" role="tab" id="tab-lastorders" aria-controls="lastorders" data-tool="lastorders" data-question="O que acontece quando você publica no meio de um pedido?">você publica no meio de um pedido?</button><button type="button" role="tab" id="tab-daylater" aria-controls="daylater" data-tool="daylater" data-question="O que acontece quando o período grátis acaba?">o período grátis acaba?</button><button type="button" role="tab" id="tab-whoknows" aria-controls="whoknows" data-tool="whoknows" data-question="O que acontece quando o CPF de um cliente vai parar no Sentry?">o CPF de um cliente vai parar no Sentry?</button><button type="button" role="tab" id="tab-hangup" aria-controls="hangup" data-tool="hangup" data-question="O que acontece quando o seu agente de IA perde a conexão?">o seu agente de IA perde a conexão?</button><button type="button" role="tab" id="tab-kyberscope" aria-controls="kyberscope" data-tool="kyberscope" data-question="O que acontece quando a criptografia pós-quântica está desligada?">a criptografia pós-quântica está desligada?</button><button type="button" role="tab" id="tab-onhold" aria-controls="onhold" data-tool="onhold" data-question="O que acontece quando um serviço que você usa não responde?">um serviço que você usa não responde?</button><button type="button" role="tab" id="tab-upsertmany" aria-controls="upsertmany" data-tool="upsertmany" data-question="O que acontece quando metade da lista já está cadastrada?">metade da lista já está cadastrada?</button><button type="button" role="tab" id="tab-maquininha" aria-controls="maquininha" data-tool="maquininha" data-question="O que acontece quando o cliente paga e o aviso não chega?">o cliente paga e o aviso não chega?</button><button type="button" role="tab" id="tab-pagou" aria-controls="pagou" data-tool="pagou" data-question="O que acontece quando o aviso de pagamento chega duas vezes?">o aviso de pagamento chega duas vezes?</button><button type="button" role="tab" id="tab-cnpj-com-letra" aria-controls="cnpj-com-letra" data-tool="cnpj-com-letra" data-question="O que acontece quando um CNPJ vem com letras?">um CNPJ vem com letras?</button><button type="button" role="tab" id="tab-notinha" aria-controls="notinha" data-tool="notinha" data-question="O que acontece quando a nota sai e a resposta não volta?">a nota sai e a resposta não volta?</button></div>
+          <div class="panels">
+        <article id="lastorders" role="tabpanel" aria-labelledby="tab-lastorders">
+          <h3>lastorders</h3>
+          <p>O lastorders liga o seu servidor, manda o sinal que um deploy manda e conta os pedidos que ficaram sem resposta. Funciona com qualquer linguagem, no macOS e no Linux.</p>
+          <div class="command"><code tabindex="0">npx lastorders -- node server.js</code><button type="button" hidden data-done="Copiado" aria-label="Copiar o comando: npx lastorders -- node server.js">Copiar</button></div>
+          <pre class="output" tabindex="0" role="region" aria-label="Resultado do lastorders"><code>lastorders  node server.js
+SIGTERM to http://localhost:3000/, assuming requests keep arriving for 3 s
+
+In progress       5 of 5 answered
+Open connections  closed by the server first
+New connections   0 of 30 answered. refused, first at 52 ms
+Process           ended after 402 ms with exit code 0
+
+<b>30 of 35 requests were lost.</b></code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/lastorders/blob/main/README.pt-BR.md">Ler o guia</a><a href="https://www.npmjs.com/package/lastorders">Ver no npm</a></p>
+        </article>
+        <article id="daylater" role="tabpanel" aria-labelledby="tab-daylater">
+          <h3>daylater</h3>
+          <p>O daylater roda o seu app em Node.js como se fosse outro dia, sem mexer no código nem no relógio do computador. Ele também roda os seus testes em datas futuras e diz o primeiro dia em que cada um quebra.</p>
+          <div class="command"><code tabindex="0">npx daylater +31d npm run dev</code><button type="button" hidden data-done="Copiado" aria-label="Copiar o comando: npx daylater +31d npm run dev">Copiar</button></div>
+          <pre class="output" tabindex="0" role="region" aria-label="Resultado do daylater"><code>$ npx daylater +31d pnpm dev
+
+daylater: the app sees <b>Sat 2027-01-23</b> 16:51:50 GMT-3.
+It is really Wed 2026-12-23 16:51:50 GMT-3.</code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/daylater/blob/main/README.pt-BR.md">Ler o guia</a><a href="https://www.npmjs.com/package/daylater">Ver no npm</a></p>
+        </article>
+        <article id="whoknows" role="tabpanel" aria-labelledby="tab-whoknows">
+          <h3>whoknows</h3>
+          <p>O whoknows roda o seu app em Node.js e mostra quais dados pessoais cada serviço de fora recebeu, e em qual campo. O código continua igual, e o próprio whoknows não se conecta a nada.</p>
+          <div class="command"><code tabindex="0">npx whoknows -- npm run dev</code><button type="button" hidden data-done="Copiado" aria-label="Copiar o comando: npx whoknows -- npm run dev">Copiar</button></div>
+          <pre class="output" tabindex="0" role="region" aria-label="Resultado do whoknows"><code>api.openai.com       cpf, email in body messages[].content
+api.resend.com       email in body to, body from
+api.stripe.com       email in body email
+o1.ingest.sentry.io  <b>cpf in body user.cpf,</b>
+                     <b>body request.data.customer.cpf</b>
+stock.example.com    nothing found</code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/whoknows/blob/main/README.pt-BR.md">Ler o guia</a><a href="https://www.npmjs.com/package/whoknows">Ver no npm</a></p>
+        </article>
+        <article id="hangup" role="tabpanel" aria-labelledby="tab-hangup">
+          <h3>hangup</h3>
+          <p>O Hangup derruba conexões MCP de propósito, de oito jeitos, e mede quanto tempo o seu agente fica travado. A tabela mostra clientes conhecidos, com as opções de fábrica, quando o servidor se cala.</p>
+          <div class="command"><code tabindex="0">npx hangup -- node agent.js</code><button type="button" hidden data-done="Copiado" aria-label="Copiar o comando: npx hangup -- node agent.js">Copiar</button></div>
+          <dl class="output"><div><dt>TypeScript SDK v1</dt><dd>60 s</dd></div><div><dt>TypeScript SDK v2</dt><dd>60 s</dd></div><div><dt>AI SDK</dt><dd>5 min</dd></div><div><dt>Python SDK</dt><dd>5 min</dd></div><div><dt>FastMCP</dt><dd>mais de 6 min</dd></div></dl>
+          <p class="links"><a href="https://github.com/marden-melo/hangup/blob/main/README.pt-BR.md">Ler o guia</a><a href="https://www.npmjs.com/package/hangup">Ver no npm</a></p>
+        </article>
+        <article id="kyberscope" role="tabpanel" aria-labelledby="tab-kyberscope">
+          <h3>kyberscope</h3>
+          <p>O kyberscope acompanha um app em Node.js e mostra quais conexões de saída usam troca de chaves pós-quântica, e por que as outras não usam.</p>
+          <div class="command"><code tabindex="0">npx kyberscope -- node app.js</code><button type="button" hidden data-done="Copiado" aria-label="Copiar o comando: npx kyberscope -- node app.js">Copiar</button></div>
+          <pre class="output" tabindex="0" role="region" aria-label="Resultado do kyberscope"><code>api.github.com       <b>switched off</b>  ecdhCurve: 'prime256v1'
+api.mercadopago.com  not yet       the server chose X25519
+api.stripe.com       protected     X25519MLKEM768
+viacep.com.br        not yet       the server chose X25519
+
+1 of 4 hosts with a post-quantum key exchange.</code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/kyberscope/blob/main/README.pt-BR.md">Ler o guia</a><a href="https://www.npmjs.com/package/kyberscope">Ver no npm</a></p>
+        </article>
+        <article id="onhold" role="tabpanel" aria-labelledby="tab-onhold">
+          <h3>onhold</h3>
+          <p>O onhold acompanha o seu app em Node.js e lista cada chamada a outro serviço que pode esperar para sempre, com o arquivo e a linha. Ele também silencia um serviço, para você ver o que uma pessoa veria.</p>
+          <p class="soon">Chega ao npm em breve. O código já está no GitHub.</p>
+          <pre class="output" tabindex="0" role="region" aria-label="Resultado do onhold"><code>onhold  Node.js 24.21.0, 4 calls to 4 services
+
+<b>Can wait forever</b>
+  brasilapi.com.br  examples/server.js:16  http
+  viacep.com.br     examples/server.js:8   axios
+
+Can wait longer than 60 s
+  api.github.com  examples/server.js:23  fetch  5 min
+
+Ends within 60 s
+  api.frankfurter.dev  examples/server.js:29  fetch  5 s</code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/onhold/blob/main/README.pt-BR.md">Ler o guia</a></p>
+        </article>
+        <article id="upsertmany" role="tabpanel" aria-labelledby="tab-upsertmany">
+          <h3>upsertmany</h3>
+          <p>O Prisma cria várias linhas ou atualiza várias linhas, mas não faz as duas coisas de uma vez. O upsertmany acrescenta isso ao Prisma 7 com PostgreSQL. Se uma linha falhar, nenhuma é gravada.</p>
+          <div class="command"><code tabindex="0">npm install prisma-extension-upsertmany</code><button type="button" hidden data-done="Copiado" aria-label="Copiar o comando: npm install prisma-extension-upsertmany">Copiar</button></div>
+          <pre class="output" tabindex="0" role="region" aria-label="Resultado do upsertmany"><code>const result = await prisma.product.upsertMany({
+  by: ['sku'],
+  data: [
+    { sku: 'A1', name: 'Coffee', stock: 10 },
+    { sku: 'B2', name: 'Sugar', stock: 4 },
+  ],
+})
+// <b>{ count: 2, created: 1, updated: 1 }</b></code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/upsertmany/blob/main/README.pt-BR.md">Ler o guia</a><a href="https://www.npmjs.com/package/prisma-extension-upsertmany">Ver no npm</a></p>
+        </article>
+        <article id="maquininha" role="tabpanel" aria-labelledby="tab-maquininha">
+          <h3>maquininha</h3>
+          <p>A maquininha imita o Mercado Pago e o Asaas no seu computador. Teste Pix e webhooks com avisos atrasados, repetidos, perdidos e falsos, sem conta e sem chave.</p>
+          <div class="command"><code tabindex="0">npx maquininha</code><button type="button" hidden data-done="Copiado" aria-label="Copiar o comando: npx maquininha">Copiar</button></div>
+          <p class="caption">O que acontece na vida real, e o que o seu sistema deve fazer:</p><dl class="output"><div><dt>Aviso repetido</dt><dd>liberar o pedido uma vez só</dd></div><div><dt>Aviso atrasado</dt><dd>não cancelar antes da hora</dd></div><div><dt>Aviso perdido</dt><dd>consultar a cobrança</dd></div><div><dt>Aviso falso</dt><dd>recusar</dd></div></dl>
+          <p class="links"><a href="https://github.com/marden-melo/maquininha">Ler o guia</a><a href="https://www.npmjs.com/package/maquininha">Ver no npm</a></p>
+        </article>
+        <article id="pagou" role="tabpanel" aria-labelledby="tab-pagou">
+          <h3>pagou</h3>
+          <p>A pagou recebe os avisos do Mercado Pago, Asaas, Stripe, PagBank, Pagar.me, AbacatePay e Woovi. O seu código roda uma vez por pagamento, e avisos falsos são recusados.</p>
+          <div class="command"><code tabindex="0">npm install pagou-webhook</code><button type="button" hidden data-done="Copiado" aria-label="Copiar o comando: npm install pagou-webhook">Copiar</button></div>
+          <pre class="output" tabindex="0" role="region" aria-label="Resultado do pagou"><code>export const webhook = pagou({
+  mercadopago: {
+    accessToken: process.env.MP_ACCESS_TOKEN!,
+    webhookSecret: process.env.MP_WEBHOOK_SECRET!,
+  },
+  // <b>Roda uma vez só na vida do pagamento</b>
+  async onPaid(payment) {
+    await liberarPedido(payment.reference, payment.amount)
+  },
+})</code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/pagou">Ler o guia</a><a href="https://www.npmjs.com/package/pagou-webhook">Ver no npm</a></p>
+        </article>
+        <article id="cnpj-com-letra" role="tabpanel" aria-labelledby="tab-cnpj-com-letra">
+          <h3>cnpj-com-letra</h3>
+          <p>Desde julho de 2026 a Receita emite CNPJ com letras, e muitos sistemas ainda apagam essas letras. O cnpj-com-letra manda ao seu sistema o mesmo pedido com um CNPJ antigo e um novo, e compara o que volta.</p>
+          <div class="command"><code tabindex="0">npx cnpj-com-letra demo</code><button type="button" hidden data-done="Copiado" aria-label="Copiar o comando: npx cnpj-com-letra demo">Copiar</button></div>
+          <pre class="output" tabindex="0" role="region" aria-label="Resultado do cnpj-com-letra"><code>                 Só números       Com letras
+Enviado          79758669000105   38VLL7G699XF12
+Resposta         aceito (201)     aceito (201)
+Depois de salvo  voltou inteiro   <b>38769912</b>
+
+<b>FALHOU</b>  As letras sumiram no caminho, sem nenhum erro.</code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/cnpj-com-letra">Ler o guia</a><a href="https://www.npmjs.com/package/cnpj-com-letra">Ver no npm</a></p>
+        </article>
+        <article id="notinha" role="tabpanel" aria-labelledby="tab-notinha">
+          <h3>notinha</h3>
+          <p>A notinha imita a API da NFS-e Nacional no seu computador. Emita, cancele e substitua notas de teste, escolha o que vai dar errado e veja se a mesma venda terminou com duas notas.</p>
+          <div class="command"><code tabindex="0">npx notinha</code><button type="button" hidden data-done="Copiado" aria-label="Copiar o comando: npx notinha">Copiar</button></div>
+          <p class="caption">O que acontece na vida real, e o que o seu sistema deve fazer:</p><dl class="output"><div><dt>A resposta não chega</dt><dd>consultar antes de repetir</dd></div><div><dt>Serviço fora do ar</dt><dd>tentar mais tarde</dd></div><div><dt>Limite de chamadas</dt><dd>esperar o tempo pedido</dd></div><div><dt>Cancelamento recusado</dt><dd>manter a nota valendo</dd></div></dl>
+          <p class="links"><a href="https://github.com/marden-melo/notinha">Ler o guia</a><a href="https://www.npmjs.com/package/notinha">Ver no npm</a></p>
+        </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band deep line" id="telas">
+      <div class="wrap">
+        <p class="tag"><span>04</span> As telas</p>
+        <h2>Duas delas abrem um painel no navegador.</h2>
+        <p class="text">Tudo ali é de mentira: nenhum pagamento é cobrado e nenhuma nota tem valor fiscal.</p>
+        <div class="screens">
+          <figure>
+            <img src="/img/maquininha.webp" width="1440" height="880" alt="Painel da maquininha: um Pix de R$ 49,90 aprovado, um botão que escolhe como o aviso chega e os avisos impressos na bobina." loading="lazy">
+            <figcaption><h3>Venda no Pix sem gastar um centavo</h3><p>Digite um valor, aperte o verde e veja o aviso chegar ao seu sistema. Gire o botão para ele chegar repetido, atrasado ou falso.</p><a href="#maquininha">maquininha</a></figcaption>
+          </figure>
+          <figure>
+            <img src="/img/notinha.webp" width="1440" height="1010" alt="Painel da notinha: cada venda mostra a nota que ficou na Sefin de mentira e a que o seu sistema conhece. Uma venda ficou com duas notas." loading="lazy">
+            <figcaption><h3>Emita nota de serviço sem certificado</h3><p>Faça a resposta se perder no caminho e veja se a mesma venda terminou com duas notas.</p><a href="#notinha">notinha</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band chalk" id="resultados">
+      <div class="wrap split">
+        <div>
+          <p class="tag"><span>05</span> Um resultado</p>
+          <h2>Quanto tempo um agente de IA espera por um servidor mudo.</h2>
+          <p class="text">O Hangup abriu a conexão e parou de responder. Este é o tempo que cada cliente MCP ficou travado, com as opções de fábrica.</p>
+          <p class="links"><a href="https://github.com/marden-melo/hangup#how-popular-clients-do">Ver os oito testes</a></p>
+        </div>
+        <div class="chart">
+          <dl><div><dt>TypeScript SDK v1</dt><dd><i style="width:16.666666666666664%"></i>60 s</dd></div><div><dt>TypeScript SDK v2</dt><dd><i style="width:16.666666666666664%"></i>60 s</dd></div><div><dt>AI SDK</dt><dd><i style="width:83.33333333333334%"></i>5 min</dd></div><div><dt>Python SDK</dt><dd><i style="width:83.33333333333334%"></i>5 min</dd></div><div><dt>FastMCP</dt><dd><i style="width:100%"></i>mais de 6 min</dd></div></dl>
+          <p>Medido em 23 de dezembro de 2026, no Node.js 24 e no Python 3.15.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="perguntas">
+      <div class="wrap split">
+        <div>
+          <p class="tag"><span>06</span> Perguntas</p>
+          <h2>Antes de rodar.</h2>
+        </div>
+        <div class="faq"><details><summary>É grátis mesmo?<i></i></summary><p>É. As onze ferramentas têm licença MIT: você pode usar, mudar e colocar em produto pago.</p></details><details><summary>Funciona com qual linguagem?<i></i></summary><p>lastorders, hangup, cnpj-com-letra, maquininha e notinha servem para qualquer linguagem. As outras são para sistemas em Node.js.</p></details><details><summary>Posso usar em produção?<i></i></summary><p>pagou e upsertmany são bibliotecas feitas para isso. As outras são de teste e devem ficar no seu computador.</p></details><details><summary>Preciso de qual versão do Node.js?<i></i></summary><p>A 22.18 ou mais nova.</p></details><details><summary>Achei um erro. E agora?<i></i></summary><p>Abra uma issue no repositório da ferramenta, em português ou inglês. Para contribuir com código, comece pelas marcadas como <a href="https://github.com/search?q=user%3Amarden-melo+label%3A%22good+first+issue%22+state%3Aopen&amp;type=issues">good first issue</a>.</p></details></div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <div><h2>Teste uma hoje.</h2><p class="text">Se ela achar algo no seu sistema, uma estrela no GitHub ajuda outras pessoas a encontrar o projeto.</p></div>
+        <p class="buttons"><a class="button" href="#ferramentas">Escolher uma ferramenta</a><a class="button ghost" href="https://github.com/marden-melo">Ver no GitHub</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div><a class="logo" href="/pt/"><i></i>marden melo</a><p>Feito em Minas Gerais por Marden Melo.</p></div>
+      <div class="wide"><h2>Ferramentas</h2><ul><li><a href="https://github.com/marden-melo/lastorders">lastorders</a></li><li><a href="https://github.com/marden-melo/daylater">daylater</a></li><li><a href="https://github.com/marden-melo/whoknows">whoknows</a></li><li><a href="https://github.com/marden-melo/hangup">hangup</a></li><li><a href="https://github.com/marden-melo/kyberscope">kyberscope</a></li><li><a href="https://github.com/marden-melo/onhold">onhold</a></li><li><a href="https://github.com/marden-melo/upsertmany">upsertmany</a></li><li><a href="https://github.com/marden-melo/maquininha">maquininha</a></li><li><a href="https://github.com/marden-melo/pagou">pagou</a></li><li><a href="https://github.com/marden-melo/cnpj-com-letra">cnpj-com-letra</a></li><li><a href="https://github.com/marden-melo/notinha">notinha</a></li></ul></div>
+      <div><h2>Conheça</h2><ul><li><a href="https://oryns.com.br">Oryns, sua equipe de IA</a></li><li><a href="https://github.com/marden-melo">GitHub</a></li><li><a href="https://www.linkedin.com/in/marden-melo/">LinkedIn</a></li></ul></div>
+      <div><h2>Apoie</h2><ul><li><a href="https://link.mercadopago.com.br/hangup">Apoiar pelo Mercado Pago</a></li><li><a href="https://github.com/search?q=user%3Amarden-melo+label%3A%22good+first+issue%22+state%3Aopen&amp;type=issues">good first issues</a></li></ul></div>
+    </div>
+  </footer>
+</body>
+</html>

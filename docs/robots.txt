@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://marden-melo.github.io/sitemap.xml

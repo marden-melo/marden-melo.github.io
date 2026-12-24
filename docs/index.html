@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marden Melo: find out what breaks before your users do</title>
+  <meta name="description" content="Eleven free, open source tools to test on your computer what usually fails only in production: lost requests, repeated payments, services that never answer.">
+  <link rel="canonical" href="https://marden-melo.github.io/">
+  <link rel="alternate" hreflang="en" href="https://marden-melo.github.io/">
+  <link rel="alternate" hreflang="pt-BR" href="https://marden-melo.github.io/pt/">
+  <link rel="alternate" hreflang="x-default" href="https://marden-melo.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://marden-melo.github.io/">
+  <meta property="og:title" content="Marden Melo: find out what breaks before your users do">
+  <meta property="og:description" content="Eleven free, open source tools to test on your computer what usually fails only in production: lost requests, repeated payments, services that never answer.">
+  <meta property="og:image" content="https://marden-melo.github.io/img/social-en.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0c1626">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/unbounded-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script type="module" src="/js/page.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo">Skip to content</a>
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="/"><i></i>marden melo</a>
+      <nav><a href="#como-usar">How to use</a><a href="#ferramentas">Tools</a><a href="#telas">Screens</a><a href="#resultados">Results</a><a href="#perguntas">Questions</a></nav>
+      <div class="actions">
+        <a class="language" href="/pt/" lang="pt-BR" hreflang="pt-BR">Português</a>
+        <a class="button" href="https://github.com/marden-melo"><span>See on </span>GitHub</a>
+        <details class="menu"><summary aria-label="Menu"><i></i></summary><div><a href="#como-usar">How to use</a><a href="#ferramentas">Tools</a><a href="#telas">Screens</a><a href="#resultados">Results</a><a href="#perguntas">Questions</a><a href="/pt/" lang="pt-BR" hreflang="pt-BR">Português</a></div></details>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="open">
+      <div class="wrap">
+        <div>
+          <p class="status">Eleven tools, free and open source</p>
+          <h1>Find out what breaks before your users do.</h1>
+        </div>
+        <div>
+          <p>A request lost in a deploy, a payment announced twice, a service that never answers. Each room in this building causes one of these problems on your computer and shows what your system does.</p>
+          <p class="buttons"><a class="button" href="#ferramentas">Choose a tool</a><a class="button ghost" href="#como-usar">See how to use them</a></p>
+        </div>
+      </div>
+      <div class="stage" data-scene="night" role="group" aria-label="Building with one room for each tool">
+        <div class="view">
+          <picture>
+            <source media="(max-width: 900px)" srcset="/img/scene-small.webp" width="750" height="760">
+            <img src="/img/scene.webp" width="2400" height="1040" alt="" fetchpriority="high">
+          </picture>
+        </div>
+        <div class="rooms"><button type="button" data-room="lastorders" aria-pressed="false">lastorders</button><button type="button" data-room="daylater" aria-pressed="false">daylater</button><button type="button" data-room="whoknows" aria-pressed="false">whoknows</button><button type="button" data-room="hangup" aria-pressed="false">hangup</button><button type="button" data-room="kyberscope" aria-pressed="false">kyberscope</button><button type="button" data-room="onhold" aria-pressed="false">onhold</button><button type="button" data-room="upsertmany" aria-pressed="false">upsertmany</button><button type="button" data-room="maquininha" aria-pressed="false">maquininha</button><button type="button" data-room="pagou" aria-pressed="false">pagou</button><button type="button" data-room="cnpj-com-letra" aria-pressed="false">cnpj-com-letra</button><button type="button" data-room="notinha" aria-pressed="false">notinha</button></div>
+        <div class="light"><button type="button" data-light="night" aria-pressed="true">Night</button><button type="button" data-light="day" aria-pressed="false">Day</button></div>
+        <div class="card">
+          <p class="card-name">lastorders</p>
+          <p class="card-question" aria-live="polite"></p>
+          <div>
+            <a class="button" href="#lastorders">See the tool</a>
+            <button type="button" class="step" data-step="-1" aria-label="Previous room"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.500 4.500 7 10l5.500 5.500"/></svg></button>
+            <button type="button" class="step" data-step="1" aria-label="Next room"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.500 4.500 13 10l-5.500 5.500"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band line">
+      <div class="wrap split">
+        <div>
+          <p class="tag"><span>01</span> What it is</p>
+          <h2>One room for each thing that goes wrong.</h2>
+          <p class="text">I’m Marden Melo, a developer in Minas Gerais, Brazil. I build systems with payments, AI agents and mobile apps, and these are the problems that tend to show up only after everything is live. I made a tool for each one.</p>
+        </div>
+        <div class="rows"><div><h3>They test the running system</h3><p>They try your real system, instead of only reading its code.</p></div><div><h3>They say where the problem is</h3><p>The result shows what failed and, whenever possible, the file, the field or the fix.</p></div><div><h3>You can open them and check</h3><p>All the code is on GitHub, under the MIT license.</p></div></div>
+      </div>
+    </section>
+
+    <section class="band chalk" id="como-usar">
+      <div class="wrap">
+        <p class="tag"><span>02</span> How to use</p>
+        <h2>From doubt to fix, in four steps.</h2>
+        <ol class="steps"><li><h3>Choose a room</h3><p>Start with the problem that worries you most today.</p></li><li><h3>Run a command</h3><p>Most of them start with npx, and add nothing to your project.</p></li><li><h3>Read the result</h3><p>It fits on the screen and says what happened to your system.</p></li><li><h3>Fix and repeat</h3><p>Run it again and watch the problem go away.</p></li></ol>
+      </div>
+    </section>
+
+    <section class="band" id="ferramentas">
+      <div class="wrap">
+        <p class="tag"><span>03</span> The tools</p>
+        <h2>What happens when…</h2>
+        <p class="text">Choose the question. The result beside it is real, and sometimes shortened.</p>
+        <div class="tools">
+          <div role="tablist" aria-orientation="vertical" aria-label="The tools"><button type="button" role="tab" id="tab-lastorders" aria-controls="lastorders" data-tool="lastorders" data-question="What happens when you deploy in the middle of a request?">you deploy in the middle of a request?</button><button type="button" role="tab" id="tab-daylater" aria-controls="daylater" data-tool="daylater" data-question="What happens when the free trial ends?">the free trial ends?</button><button type="button" role="tab" id="tab-whoknows" aria-controls="whoknows" data-tool="whoknows" data-question="What happens when your error tracker gets a customer’s ID?">your error tracker gets a customer’s ID?</button><button type="button" role="tab" id="tab-hangup" aria-controls="hangup" data-tool="hangup" data-question="What happens when your AI agent loses its connection?">your AI agent loses its connection?</button><button type="button" role="tab" id="tab-kyberscope" aria-controls="kyberscope" data-tool="kyberscope" data-question="What happens when post-quantum encryption is switched off?">post-quantum encryption is switched off?</button><button type="button" role="tab" id="tab-onhold" aria-controls="onhold" data-tool="onhold" data-question="What happens when a service you use never answers?">a service you use never answers?</button><button type="button" role="tab" id="tab-upsertmany" aria-controls="upsertmany" data-tool="upsertmany" data-question="What happens when half the rows already exist?">half the rows already exist?</button><button type="button" role="tab" id="tab-maquininha" aria-controls="maquininha" data-tool="maquininha" data-question="What happens when a payment notice never arrives?">a payment notice never arrives?</button><button type="button" role="tab" id="tab-pagou" aria-controls="pagou" data-tool="pagou" data-question="What happens when the same payment notice arrives twice?">the same payment notice arrives twice?</button><button type="button" role="tab" id="tab-cnpj-com-letra" aria-controls="cnpj-com-letra" data-tool="cnpj-com-letra" data-question="What happens when a Brazilian company ID has letters?">a Brazilian company ID has letters?</button><button type="button" role="tab" id="tab-notinha" aria-controls="notinha" data-tool="notinha" data-question="What happens when the invoice goes out and the reply doesn’t?">the invoice goes out and the reply doesn’t?</button></div>
+          <div class="panels">
+        <article id="lastorders" role="tabpanel" aria-labelledby="tab-lastorders">
+          <h3>lastorders</h3>
+          <p>lastorders starts your server, sends it the signal that a deploy sends, and counts the requests that got no answer. It works with any language, on macOS and Linux.</p>
+          <div class="command"><code tabindex="0">npx lastorders -- node server.js</code><button type="button" hidden data-done="Copied" aria-label="Copy the command: npx lastorders -- node server.js">Copy</button></div>
+          <pre class="output" tabindex="0" role="region" aria-label="Result of lastorders"><code>lastorders  node server.js
+SIGTERM to http://localhost:3000/, assuming requests keep arriving for 3 s
+
+In progress       5 of 5 answered
+Open connections  closed by the server first
+New connections   0 of 30 answered. refused, first at 52 ms
+Process           ended after 402 ms with exit code 0
+
+<b>30 of 35 requests were lost.</b></code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/lastorders">Read the guide</a><a href="https://www.npmjs.com/package/lastorders">See on npm</a></p>
+        </article>
+        <article id="daylater" role="tabpanel" aria-labelledby="tab-daylater">
+          <h3>daylater</h3>
+          <p>daylater runs your Node.js app as if it were another date, without touching the code or the clock of your computer. It also runs your tests on future dates and tells you the first day each one breaks.</p>
+          <div class="command"><code tabindex="0">npx daylater +31d npm run dev</code><button type="button" hidden data-done="Copied" aria-label="Copy the command: npx daylater +31d npm run dev">Copy</button></div>
+          <pre class="output" tabindex="0" role="region" aria-label="Result of daylater"><code>$ npx daylater +31d pnpm dev
+
+daylater: the app sees <b>Sat 2027-01-23</b> 16:51:50 GMT-3.
+It is really Wed 2026-12-23 16:51:50 GMT-3.</code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/daylater">Read the guide</a><a href="https://www.npmjs.com/package/daylater">See on npm</a></p>
+        </article>
+        <article id="whoknows" role="tabpanel" aria-labelledby="tab-whoknows">
+          <h3>whoknows</h3>
+          <p>whoknows runs your Node.js app and shows which personal data each outside service received, and in which field. Your code stays as it is, and whoknows itself connects to nothing.</p>
+          <div class="command"><code tabindex="0">npx whoknows -- npm run dev</code><button type="button" hidden data-done="Copied" aria-label="Copy the command: npx whoknows -- npm run dev">Copy</button></div>
+          <pre class="output" tabindex="0" role="region" aria-label="Result of whoknows"><code>api.openai.com       cpf, email in body messages[].content
+api.resend.com       email in body to, body from
+api.stripe.com       email in body email
+o1.ingest.sentry.io  <b>cpf in body user.cpf,</b>
+                     <b>body request.data.customer.cpf</b>
+stock.example.com    nothing found</code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/whoknows">Read the guide</a><a href="https://www.npmjs.com/package/whoknows">See on npm</a></p>
+        </article>
+        <article id="hangup" role="tabpanel" aria-labelledby="tab-hangup">
+          <h3>hangup</h3>
+          <p>Hangup breaks MCP connections on purpose, in eight ways, and measures how long your agent stays stuck. The table shows popular clients with their default options when the server goes silent.</p>
+          <div class="command"><code tabindex="0">npx hangup -- node agent.js</code><button type="button" hidden data-done="Copied" aria-label="Copy the command: npx hangup -- node agent.js">Copy</button></div>
+          <dl class="output"><div><dt>TypeScript SDK v1</dt><dd>60 s</dd></div><div><dt>TypeScript SDK v2</dt><dd>60 s</dd></div><div><dt>AI SDK</dt><dd>5 min</dd></div><div><dt>Python SDK</dt><dd>5 min</dd></div><div><dt>FastMCP</dt><dd>over 6 min</dd></div></dl>
+          <p class="links"><a href="https://github.com/marden-melo/hangup">Read the guide</a><a href="https://www.npmjs.com/package/hangup">See on npm</a></p>
+        </article>
+        <article id="kyberscope" role="tabpanel" aria-labelledby="tab-kyberscope">
+          <h3>kyberscope</h3>
+          <p>kyberscope watches a running Node.js app and shows which of its outgoing connections use a post-quantum key exchange, and why the others do not.</p>
+          <div class="command"><code tabindex="0">npx kyberscope -- node app.js</code><button type="button" hidden data-done="Copied" aria-label="Copy the command: npx kyberscope -- node app.js">Copy</button></div>
+          <pre class="output" tabindex="0" role="region" aria-label="Result of kyberscope"><code>api.github.com       <b>switched off</b>  ecdhCurve: 'prime256v1'
+api.mercadopago.com  not yet       the server chose X25519
+api.stripe.com       protected     X25519MLKEM768
+viacep.com.br        not yet       the server chose X25519
+
+1 of 4 hosts with a post-quantum key exchange.</code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/kyberscope">Read the guide</a><a href="https://www.npmjs.com/package/kyberscope">See on npm</a></p>
+        </article>
+        <article id="onhold" role="tabpanel" aria-labelledby="tab-onhold">
+          <h3>onhold</h3>
+          <p>onhold watches your Node.js app and lists each call to another service that could wait forever, with the file and the line. It can also silence one of them, so you see what a person would see.</p>
+          <p class="soon">Coming to npm soon. The code is already on GitHub.</p>
+          <pre class="output" tabindex="0" role="region" aria-label="Result of onhold"><code>onhold  Node.js 24.21.0, 4 calls to 4 services
+
+<b>Can wait forever</b>
+  brasilapi.com.br  examples/server.js:16  http
+  viacep.com.br     examples/server.js:8   axios
+
+Can wait longer than 60 s
+  api.github.com  examples/server.js:23  fetch  5 min
+
+Ends within 60 s
+  api.frankfurter.dev  examples/server.js:29  fetch  5 s</code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/onhold">Read the guide</a></p>
+        </article>
+        <article id="upsertmany" role="tabpanel" aria-labelledby="tab-upsertmany">
+          <h3>upsertmany</h3>
+          <p>Prisma can create many rows or update many rows, but not both at once. upsertmany adds that to Prisma 7 with PostgreSQL. If one row fails, none is saved.</p>
+          <div class="command"><code tabindex="0">npm install prisma-extension-upsertmany</code><button type="button" hidden data-done="Copied" aria-label="Copy the command: npm install prisma-extension-upsertmany">Copy</button></div>
+          <pre class="output" tabindex="0" role="region" aria-label="Result of upsertmany"><code>const result = await prisma.product.upsertMany({
+  by: ['sku'],
+  data: [
+    { sku: 'A1', name: 'Coffee', stock: 10 },
+    { sku: 'B2', name: 'Sugar', stock: 4 },
+  ],
+})
+// <b>{ count: 2, created: 1, updated: 1 }</b></code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/upsertmany">Read the guide</a><a href="https://www.npmjs.com/package/prisma-extension-upsertmany">See on npm</a></p>
+        </article>
+        <article id="maquininha" role="tabpanel" aria-labelledby="tab-maquininha">
+          <h3>maquininha</h3>
+          <p>maquininha is a pretend card machine for Mercado Pago and Asaas, two Brazilian payment services. Test Pix and webhooks on your computer, with late, repeated, lost and fake notices. You need no account and no key.</p>
+          <div class="command"><code tabindex="0">npx maquininha</code><button type="button" hidden data-done="Copied" aria-label="Copy the command: npx maquininha">Copy</button></div>
+          <p class="caption">What happens in real life, and what your system should do:</p><dl class="output"><div><dt>Notice arrives twice</dt><dd>release the order once</dd></div><div><dt>Notice is late</dt><dd>do not cancel too soon</dd></div><div><dt>Notice never arrives</dt><dd>ask for the payment status</dd></div><div><dt>Notice is fake</dt><dd>refuse it</dd></div></dl>
+          <p class="links"><a href="https://github.com/marden-melo/maquininha/blob/main/README.en.md">Read the guide</a><a href="https://www.npmjs.com/package/maquininha">See on npm</a></p>
+        </article>
+        <article id="pagou" role="tabpanel" aria-labelledby="tab-pagou">
+          <h3>pagou</h3>
+          <p>pagou receives payment notices from Mercado Pago, Asaas, Stripe, PagBank, Pagar.me, AbacatePay and Woovi. Your code runs once for each payment, and fake notices are refused.</p>
+          <div class="command"><code tabindex="0">npm install pagou-webhook</code><button type="button" hidden data-done="Copied" aria-label="Copy the command: npm install pagou-webhook">Copy</button></div>
+          <pre class="output" tabindex="0" role="region" aria-label="Result of pagou"><code>export const webhook = pagou({
+  mercadopago: {
+    accessToken: process.env.MP_ACCESS_TOKEN!,
+    webhookSecret: process.env.MP_WEBHOOK_SECRET!,
+  },
+  // <b>Roda uma vez só na vida do pagamento</b>
+  async onPaid(payment) {
+    await liberarPedido(payment.reference, payment.amount)
+  },
+})</code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/pagou">Read the guide</a><a href="https://www.npmjs.com/package/pagou-webhook">See on npm</a></p>
+        </article>
+        <article id="cnpj-com-letra" role="tabpanel" aria-labelledby="tab-cnpj-com-letra">
+          <h3>cnpj-com-letra</h3>
+          <p>Since July 2026, new Brazilian company numbers (CNPJ) can have letters, and many systems still erase them. cnpj-com-letra sends your running system the same request with an old number and a new one, and compares what comes back.</p>
+          <div class="command"><code tabindex="0">npx cnpj-com-letra demo</code><button type="button" hidden data-done="Copied" aria-label="Copy the command: npx cnpj-com-letra demo">Copy</button></div>
+          <pre class="output" tabindex="0" role="region" aria-label="Result of cnpj-com-letra"><code>                 Só números       Com letras
+Enviado          79758669000105   38VLL7G699XF12
+Resposta         aceito (201)     aceito (201)
+Depois de salvo  voltou inteiro   <b>38769912</b>
+
+<b>FALHOU</b>  As letras sumiram no caminho, sem nenhum erro.</code></pre>
+          <p class="links"><a href="https://github.com/marden-melo/cnpj-com-letra/blob/main/README.en.md">Read the guide</a><a href="https://www.npmjs.com/package/cnpj-com-letra">See on npm</a></p>
+        </article>
+        <article id="notinha" role="tabpanel" aria-labelledby="tab-notinha">
+          <h3>notinha</h3>
+          <p>notinha is a pretend version of Brazil’s national service invoice API. Issue, cancel and replace test invoices, choose what goes wrong, and see whether your system ended up with two invoices for one sale.</p>
+          <div class="command"><code tabindex="0">npx notinha</code><button type="button" hidden data-done="Copied" aria-label="Copy the command: npx notinha">Copy</button></div>
+          <p class="caption">What happens in real life, and what your system should do:</p><dl class="output"><div><dt>Reply never arrives</dt><dd>check before you try again</dd></div><div><dt>Service is down</dt><dd>try later, same request</dd></div><div><dt>Too many calls</dt><dd>wait as long as it asks</dd></div><div><dt>Cancellation refused</dt><dd>keep the invoice as valid</dd></div></dl>
+          <p class="links"><a href="https://github.com/marden-melo/notinha/blob/main/README.en.md">Read the guide</a><a href="https://www.npmjs.com/package/notinha">See on npm</a></p>
+        </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band deep line" id="telas">
+      <div class="wrap">
+        <p class="tag"><span>04</span> The screens</p>
+        <h2>Two of them open a panel in your browser.</h2>
+        <p class="text">Everything in there is pretend: no payment is charged and no invoice is valid. Both are made for Brazilian services, so the panels are in Portuguese.</p>
+        <div class="screens">
+          <figure>
+            <img src="/img/maquininha.webp" width="1440" height="880" alt="The maquininha panel: a card machine with an approved payment of 49.90 reais, a dial that chooses how the notice arrives, and the notices printed on a paper roll." loading="lazy">
+            <figcaption><h3>Sell with Pix without spending a cent</h3><p>Type an amount, press the green key and watch the notice reach your system. Turn the dial to make it arrive twice, late or fake.</p><a href="#maquininha">maquininha</a></figcaption>
+          </figure>
+          <figure>
+            <img src="/img/notinha.webp" width="1440" height="1010" alt="The notinha panel: for each sale, the invoice kept by the pretend tax office beside the one your system knows. One sale ended up with two invoices." loading="lazy">
+            <figcaption><h3>Issue service invoices without a certificate</h3><p>Lose the reply on the way and see if the same sale ended up with two invoices.</p><a href="#notinha">notinha</a></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="band chalk" id="resultados">
+      <div class="wrap split">
+        <div>
+          <p class="tag"><span>05</span> One result</p>
+          <h2>How long an AI agent waits for a silent server.</h2>
+          <p class="text">Hangup opened the connection and stopped answering. This is how long each MCP client stayed stuck, with its default options.</p>
+          <p class="links"><a href="https://github.com/marden-melo/hangup#how-popular-clients-do">See the eight tests</a></p>
+        </div>
+        <div class="chart">
+          <dl><div><dt>TypeScript SDK v1</dt><dd><i style="width:16.666666666666664%"></i>60 s</dd></div><div><dt>TypeScript SDK v2</dt><dd><i style="width:16.666666666666664%"></i>60 s</dd></div><div><dt>AI SDK</dt><dd><i style="width:83.33333333333334%"></i>5 min</dd></div><div><dt>Python SDK</dt><dd><i style="width:83.33333333333334%"></i>5 min</dd></div><div><dt>FastMCP</dt><dd><i style="width:100%"></i>over 6 min</dd></div></dl>
+          <p>Measured on December 23, 2026, on Node.js 24 and Python 3.15.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="perguntas">
+      <div class="wrap split">
+        <div>
+          <p class="tag"><span>06</span> Questions</p>
+          <h2>Before you run them.</h2>
+        </div>
+        <div class="faq"><details><summary>Are they really free?<i></i></summary><p>Yes. All eleven have the MIT license: you can use them, change them and put them in a paid product.</p></details><details><summary>Which languages do they work with?<i></i></summary><p>lastorders, hangup, cnpj-com-letra, maquininha and notinha work with any language. The others are for Node.js systems.</p></details><details><summary>Can I use them in production?<i></i></summary><p>pagou and upsertmany are libraries made for that. The others are for testing and belong on your computer.</p></details><details><summary>Which version of Node.js do I need?<i></i></summary><p>22.18 or newer.</p></details><details><summary>I found a bug. What now?<i></i></summary><p>Open an issue in the repository of the tool, in English or Portuguese. To contribute code, start with the ones marked <a href="https://github.com/search?q=user%3Amarden-melo+label%3A%22good+first+issue%22+state%3Aopen&amp;type=issues">good first issue</a>.</p></details></div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <div><h2>Try one today.</h2><p class="text">If it finds something in your system, a star on GitHub helps other people find the project.</p></div>
+        <p class="buttons"><a class="button" href="#ferramentas">Choose a tool</a><a class="button ghost" href="https://github.com/marden-melo">See on GitHub</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div><a class="logo" href="/"><i></i>marden melo</a><p>Made in Minas Gerais, Brazil, by Marden Melo.</p></div>
+      <div class="wide"><h2>Tools</h2><ul><li><a href="https://github.com/marden-melo/lastorders">lastorders</a></li><li><a href="https://github.com/marden-melo/daylater">daylater</a></li><li><a href="https://github.com/marden-melo/whoknows">whoknows</a></li><li><a href="https://github.com/marden-melo/hangup">hangup</a></li><li><a href="https://github.com/marden-melo/kyberscope">kyberscope</a></li><li><a href="https://github.com/marden-melo/onhold">onhold</a></li><li><a href="https://github.com/marden-melo/upsertmany">upsertmany</a></li><li><a href="https://github.com/marden-melo/maquininha">maquininha</a></li><li><a href="https://github.com/marden-melo/pagou">pagou</a></li><li><a href="https://github.com/marden-melo/cnpj-com-letra">cnpj-com-letra</a></li><li><a href="https://github.com/marden-melo/notinha">notinha</a></li></ul></div>
+      <div><h2>More</h2><ul><li><a href="https://oryns.com.br">Oryns, AI employees for companies</a></li><li><a href="https://github.com/marden-melo">GitHub</a></li><li><a href="https://www.linkedin.com/in/marden-melo/">LinkedIn</a></li></ul></div>
+      <div><h2>Support</h2><ul><li><a href="https://github.com/sponsors/marden-melo">GitHub Sponsors</a></li><li><a href="https://github.com/search?q=user%3Amarden-melo+label%3A%22good+first+issue%22+state%3Aopen&amp;type=issues">good first issues</a></li></ul></div>
+    </div>
+  </footer>
+</body>
+</html>
