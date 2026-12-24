@@ -33,8 +33,14 @@ function mesh(geometry, material, x = 0, y = 0, z = 0) {
   object.receiveShadow = true
   return object
 }
-const box = (w, h, d, material, x, y, z, radius = 0.06) =>
-  mesh(new RoundedBoxGeometry(w, h, d, 3, Math.min(radius, w / 2.01, h / 2.01, d / 2.01)), material, x, y, z)
+// Rounded corners are slow to calculate, so equal boxes share one shape.
+const shapes = new Map()
+function box(w, h, d, material, x, y, z, radius = 0.06) {
+  const key = [w, h, d, radius].join()
+  if (!shapes.has(key)) shapes.set(key, new RoundedBoxGeometry(w, h, d, Math.max(w, h, d) < 0.5 ? 2 : 3, Math.min(radius, w / 2.01, h / 2.01, d / 2.01)))
+  return mesh(shapes.get(key), material, x, y, z)
+}
+const breathe = () => new Promise((resolve) => setTimeout(resolve))
 const cylinder = (top, bottom, h, material, x, y, z, sides = 40) =>
   mesh(new CylinderGeometry(top, bottom, h, sides), material, x, y, z)
 
@@ -524,8 +530,8 @@ function plant(x, y, z, size) {
   return [cylinder(size * 0.62, size * 0.48, size * 0.95, standard(0x33465f), x, y + size * 0.47, z, 24), bush]
 }
 
-export function createScene(canvas, { still = false, onSelect = () => {} } = {}) {
-  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: still })
+export async function createScene(canvas, { still = false, onSelect = () => {} } = {}) {
+  const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: still, failIfMajorPerformanceCaveat: true })
   renderer.toneMapping = ACESFilmicToneMapping
   renderer.shadowMap.enabled = true
   renderer.shadowMap.type = PCFShadowMap
@@ -564,6 +570,7 @@ export function createScene(canvas, { still = false, onSelect = () => {} } = {})
     building.add(box(edge ? 0.3 : 0.14, 2 * ROOM.height, ROOM.depth, edge ? shell : divider, -total / 2 + c * ROOM.width, ROOM.height, 0, 0.03))
   }
 
+  await breathe()
   const wallTexture = (tone) =>
     picture(512, 448, (c, w, h) => {
       c.fillStyle = tone.wall
@@ -600,7 +607,9 @@ export function createScene(canvas, { still = false, onSelect = () => {} } = {})
   const wood = new MeshStandardMaterial({ map: woodTexture, roughness: 0.55 })
   const strip = new MeshStandardMaterial({ color: 0xffe2b0, emissive: 0xffcf8a, emissiveIntensity: 2 })
 
-  const rooms = ORDER.map((id, index) => {
+  const rooms = []
+  for (const [index, id] of ORDER.entries()) {
+    await breathe()
     const upper = index < COLUMNS
     const column = index % COLUMNS
     const group = new Group()
@@ -625,8 +634,9 @@ export function createScene(canvas, { still = false, onSelect = () => {} } = {})
     target.userData.id = id
     group.add(target)
     move(index * 3.1)
-    return { id, group, light, move, target, clock: index * 3.1, level: 1, content }
-  })
+    rooms.push({ id, group, light, move, target, clock: index * 3.1, level: 1, content })
+  }
+  await breathe()
 
   // Roof
   const roof = 2 * ROOM.height
@@ -674,6 +684,8 @@ export function createScene(canvas, { still = false, onSelect = () => {} } = {})
   spill.position.set(0, -0.26, ROOM.depth / 2 + 4.4)
   scene.add(spill)
 
+  await breathe()
+
   /* State */
   let look = LOOK.night
   let selected = null
@@ -681,6 +693,9 @@ export function createScene(canvas, { still = false, onSelect = () => {} } = {})
   let narrow = false
   let frame = 0
   let last = 0
+  let level = 0
+  let pace = 1 / 60
+  let measured = 0
   const pointer = new Vector2()
   const drift = new Vector2()
   const aim = new Vector3(0, 3.5, 0)
@@ -709,7 +724,7 @@ export function createScene(canvas, { still = false, onSelect = () => {} } = {})
     const width = canvas.clientWidth || 1
     const height = canvas.clientHeight || 1
     narrow = width / height < 1.5
-    renderer.setPixelRatio(Math.min(devicePixelRatio, narrow ? 1.75 : 2))
+    renderer.setPixelRatio(Math.min(devicePixelRatio, [narrow ? 1.75 : 2, 1.25, 1][Math.min(level, 2)]))
     renderer.setSize(width, height, false)
     camera.aspect = width / height
     camera.updateProjectionMatrix()
@@ -732,7 +747,9 @@ export function createScene(canvas, { still = false, onSelect = () => {} } = {})
 
   function draw(time) {
     frame = 0
-    const step = Math.min(0.05, (time - last) / 1000 || 0.016)
+    const gap = (time - last) / 1000 || 0.016
+    const step = Math.min(0.05, gap)
+    if (!still) watch(gap)
     last = time
     const ease = still ? 1 : 1 - Math.exp(-step * 5)
     drift.lerp(pointer, ease * 0.6)
@@ -757,8 +774,22 @@ export function createScene(canvas, { still = false, onSelect = () => {} } = {})
     if (!still && running) request()
   }
   let running = true
+  let ready = false
   const request = () => {
-    if (!frame) frame = requestAnimationFrame(draw)
+    if (!frame && ready) frame = requestAnimationFrame(draw)
+  }
+
+  // When the device cannot keep up, the picture gets lighter: fewer pixels first, then still shadows, then no motion.
+  function watch(gap) {
+    if (gap > 0.25) return
+    pace += (gap - pace) * 0.05
+    if (++measured < 45 || pace < 1 / 34) return
+    measured = 0
+    pace = 1 / 60
+    level++
+    if (level === 2) renderer.shadowMap.autoUpdate = false
+    if (level === 3) still = true
+    else frameRooms()
   }
 
   const point = new Vector3()
@@ -798,6 +829,13 @@ export function createScene(canvas, { still = false, onSelect = () => {} } = {})
 
   return {
     theme,
+    // The browser prepares the materials in the background, so the page does not freeze.
+    async prepare() {
+      await renderer.compileAsync(scene, camera)
+      ready = true
+      last = performance.now()
+      request()
+    },
     label: (map) => {
       labels = map
       request()

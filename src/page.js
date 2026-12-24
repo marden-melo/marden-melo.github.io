@@ -83,10 +83,11 @@ async function start() {
     canvas.setAttribute('aria-hidden', 'true')
     stage.querySelector('.view').append(canvas)
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches
-    scene = createScene(canvas, { still, onSelect: select })
+    scene = await createScene(canvas, { still, onSelect: select })
     scene.label(labels)
     scene.theme(stage.dataset.scene)
     scene.select(tabs.find((t) => t.getAttribute('aria-selected') === 'true').dataset.tool)
+    await scene.prepare()
     requestAnimationFrame(() => requestAnimationFrame(() => stage.classList.add('live')))
     let seen = true
     const update = () => scene.play(seen && !document.hidden)
@@ -97,6 +98,7 @@ async function start() {
     document.addEventListener('visibilitychange', update)
   } catch {
     stage.classList.add('still')
+    stage.querySelector('canvas')?.remove()
     scene = undefined
   }
 }
