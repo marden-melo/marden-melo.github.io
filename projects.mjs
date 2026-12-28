@@ -338,10 +338,10 @@ Depois de salvo  voltou inteiro   [[38769912]]
     image: {
       src: 'notinha.webp',
       width: 1440,
-      height: 1010,
+      height: 1155,
       alt: {
-        en: 'The notinha panel: for each sale, the invoice kept by the pretend tax office beside the one your system knows. One sale ended up with two invoices.',
-        pt: 'Painel da notinha: cada venda mostra a nota que ficou na Sefin de mentira e a que o seu sistema conhece. Uma venda ficou com duas notas.',
+        en: 'The notinha panel: a shop sends an invoice to the pretend tax office and the reply is lost on the way. For each sale, the invoice kept by the pretend tax office beside the one your system knows. One sale ended up with two invoices.',
+        pt: 'Painel da notinha: a loja envia a nota para a Sefin de mentira e a resposta cai no caminho. Cada venda mostra a nota que ficou na Sefin de mentira e a que o seu sistema conhece. Uma venda ficou com duas notas.',
       },
     },
   },
