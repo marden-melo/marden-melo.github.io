@@ -6,12 +6,14 @@ import {
 } from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
-// Two floors of six rooms. The last one is the entrance.
-const COLUMNS = 6
+// Three floors of five rooms. The last one is the entrance.
+const COLUMNS = 5
+const FLOORS = 3
 const ROOM = { width: 4, height: 3.5, depth: 4.2 }
 const ORDER = [
-  'lastorders', 'daylater', 'whoknows', 'hangup', 'kyberscope', 'onhold',
-  'upsertmany', 'maquininha', 'pagou', 'cnpj-com-letra', 'notinha', 'entrance',
+  'lastorders', 'daylater', 'whoknows', 'hangup', 'kyberscope',
+  'onhold', 'wherelost', 'halfsaved', 'pipeproof', 'upsertmany',
+  'maquininha', 'pagou', 'cnpj-com-letra', 'notinha', 'entrance',
 ]
 const AMBER = 0xffb547
 const MOON = 0x8db9e2
@@ -306,6 +308,132 @@ const objects = {
     }
   },
 
+  wherelost(room) {
+    // A baggage carousel. One of the bags goes around with no name.
+    const metal = standard(0x31445f, { metalness: 0.45, roughness: 0.4 })
+    room.add(cylinder(1.55, 1.6, 0.42, metal, 0, 0.21, -0.2, 64), cylinder(1.5, 1.5, 0.05, standard(0x141d2b, { roughness: 0.9 }), 0, 0.44, -0.2, 64), contact(4.4))
+    room.add(cylinder(0.42, 0.62, 0.5, metal, 0, 0.68, -0.2, 48), cylinder(0.07, 0.07, 1.3, metal, 0, 1.5, -0.2, 20))
+    const sign = picture(512, 256, (c, w, h) => {
+      c.fillStyle = '#0c1626'
+      c.fillRect(0, 0, w, h)
+      c.fillStyle = '#ffb547'
+      c.font = '700 62px "JetBrains Mono"'
+      c.textBaseline = 'middle'
+      c.fillText('req-ana', 40, 78)
+      c.fillStyle = '#edf2f7'
+      c.fillText('req-???', 40, 176)
+    })
+    room.add(box(1.7, 0.9, 0.12, standard(NIGHT), 0, 2.42, -0.2, 0.05), panel(1.56, 0.78, sign, 0, 2.42, -0.13, 0.9))
+    const belt = new Group()
+    belt.position.set(0, 0.47, -0.2)
+    const bags = [[0x2f6fa8, 'ana'], [AMBER, 'bia'], [0xd9e3ee, '?'], [0xe0703a, 'caio'], [0x5f9e7a, '?']]
+    bags.forEach(([color, name], i) => {
+      const a = (i / bags.length) * Math.PI * 2
+      const bag = new Group()
+      const dark = standard(0x1a2536)
+      bag.add(box(0.74, 0.62, 0.32, standard(color, { roughness: 0.45 }), 0, 0.33, 0, 0.09), box(0.3, 0.06, 0.07, dark, 0, 0.74, 0, 0.02))
+      for (const x of [-0.13, 0.13]) bag.add(box(0.05, 0.13, 0.06, dark, x, 0.68, 0, 0.01))
+      for (const x of [-0.24, 0.24]) bag.add(box(0.05, 0.63, 0.335, dark, x, 0.33, 0, 0.01))
+      const tag = picture(160, 96, (c, w, h) => {
+        c.fillStyle = name === '?' ? '#ffb547' : '#ffffff'
+        c.fillRect(0, 0, w, h)
+        c.fillStyle = '#0c1626'
+        c.font = '600 52px Unbounded'
+        c.textAlign = 'center'
+        c.textBaseline = 'middle'
+        c.fillText(name, w / 2, h / 2 + 2, w - 18)
+      })
+      bag.add(panel(0.38, 0.23, tag, 0, 0.33, 0.175, 0.25))
+      bag.position.set(Math.sin(a) * 1.08, 0, Math.cos(a) * 1.08)
+      bag.rotation.y = a
+      belt.add(bag)
+    })
+    room.add(belt)
+    return (t) => (belt.rotation.y = t * 0.34)
+  },
+
+  halfsaved(room) {
+    // A floppy disk. One half is saved, and the other one is undone piece by piece.
+    const body = standard(0x2f6fa8, { roughness: 0.42 })
+    const disk = new Group()
+    disk.add(box(1.02, 2.04, 0.2, body, -0.51, 0, 0, 0.05))
+    disk.add(box(0.5, 0.6, 0.05, standard(0xc3cfdc, { metalness: 0.6, roughness: 0.3 }), -0.28, 0.68, 0.1, 0.02))
+    disk.add(box(0.13, 0.42, 0.06, standard(0x1c3f63), -0.36, 0.68, 0.11, 0.02))
+    const label = picture(256, 256, (c, w, h) => {
+      c.fillStyle = '#edf2f7'
+      c.fillRect(0, 0, w, h)
+      c.fillStyle = '#ffb547'
+      c.fillRect(0, 0, w, 44)
+      c.fillStyle = '#9fb2c8'
+      for (let i = 0; i < 4; i++) c.fillRect(28, 84 + i * 40, 228, 9)
+    })
+    disk.add(panel(0.78, 0.92, label, -0.39, -0.46, 0.106, 0.14))
+    const pieces = []
+    for (let x = 0; x < 4; x++) {
+      for (let y = 0; y < 8; y++) {
+        const color = y < 4 && y > 0 && x < 3 ? 0xedf2f7 : y > 4 && y < 7 && x < 2 ? 0xc3cfdc : 0x2f6fa8
+        const piece = box(0.245, 0.245, 0.2, standard(color, { roughness: 0.45 }), 0, 0, 0, 0.02)
+        pieces.push({ piece, x: 0.13 + x * 0.255, y: -0.893 + y * 0.255, late: (x * 1.7 + ((y * 5) % 8)) / 13 })
+        disk.add(piece)
+      }
+    }
+    disk.position.set(0, 1.62, -0.45)
+    disk.rotation.set(-0.06, -0.16, 0)
+    room.add(disk, box(2.5, 0.5, 1.1, standard(0x9a7048), 0, 0.25, -0.45, 0.06), contact(4))
+    return (t) => {
+      const p = (t * 0.13) % 1
+      for (const { piece, x, y, late } of pieces) {
+        const go = Math.min(1, Math.max(0, (p - 0.2 - (1 - late) * 0.34) / 0.16))
+        const back = Math.min(1, Math.max(0, (p - 0.88 - late * 0.06) / 0.06))
+        const away = back > 0 ? 1 - back : go
+        piece.position.set(x + away * 0.5, y + away * away * 0.75, away * 0.35)
+        piece.rotation.set(away * 1.4, away * 1.9, 0)
+        piece.scale.setScalar(Math.max(0.001, 1 - away))
+      }
+    }
+  },
+
+  pipeproof(room) {
+    // A pipe with a cut in the middle. A few balls get across, and the others fall.
+    const metal = standard(0x4b617c, { metalness: 0.6, roughness: 0.32 })
+    const glass = new MeshStandardMaterial({ color: 0xa9cdf0, transparent: true, opacity: 0.26, roughness: 0.08, side: DoubleSide, depthWrite: false })
+    const pipe = (from, to) => {
+      const tube = mesh(new CylinderGeometry(0.33, 0.33, to - from, 40, 1, true), glass, (from + to) / 2, 1.72, -0.45)
+      tube.rotation.z = Math.PI / 2
+      tube.castShadow = false
+      room.add(tube)
+      for (const x of [from, to]) {
+        const ring = mesh(new TorusGeometry(0.35, 0.065, 16, 40), metal, x, 1.72, -0.45)
+        ring.rotation.y = Math.PI / 2
+        room.add(ring)
+      }
+    }
+    pipe(-1.82, -0.1)
+    pipe(0.72, 1.82)
+    for (const x of [-1.2, 1.3]) room.add(box(0.14, 1.36, 0.14, metal, x, 0.7, -0.45, 0.02), box(0.7, 0.08, 0.6, metal, x, 0.05, -0.45, 0.02))
+    room.add(contact(4))
+    const amber = standard(AMBER, { roughness: 0.35 })
+    const ball = new SphereGeometry(0.17, 24, 18)
+    for (const [x, y, z] of [[0.05, 0.17, -0.3], [0.42, 0.17, -0.55], [0.36, 0.17, -0.12], [0.72, 0.17, -0.3], [0.32, 0.44, -0.33], [-0.2, 0.17, 0.1], [0.62, 0.17, 0.2]]) room.add(mesh(ball, amber, x, y, z))
+    const balls = [...Array(8)].map(() => {
+      const one = mesh(ball, amber)
+      room.add(one)
+      return one
+    })
+    return (t) => {
+      balls.forEach((one, i) => {
+        const p = (((t * 0.2 - i / 8) % 1) + 1) % 1
+        const across = i < 2
+        if (across || p < 0.5) one.position.set(-1.75 + p * (across ? 3.5 : 3.6), 1.66, -0.45)
+        else {
+          const fall = (p - 0.5) / 0.5
+          one.position.set(0.05 + Math.min(fall, 0.42) * 0.75, Math.max(0.3, 1.66 - fall * fall * 8), -0.45 + fall * 0.12)
+        }
+        one.scale.setScalar(Math.max(0.001, Math.min(1, p * 14, across ? (1 - p) * 14 : (0.98 - p) * 5)))
+      })
+    }
+  },
+
   upsertmany(room) {
     const disk = (color, x, y, z) => {
       const group = new Group()
@@ -314,9 +442,9 @@ const objects = {
       room.add(group)
       return group
     }
-    for (let i = 0; i < 4; i++) disk(0x3c5a80, -0.98, 0.2 + i * 0.41, -0.35)
-    const old = [0, 1].map((i) => disk(0x3c5a80, 0.62, 0.2 + i * 0.41, -0.2))
-    const fresh = [2, 3].map((i) => disk(AMBER, 0.62, 0.2 + i * 0.41, -0.2))
+    for (let i = 0; i < 4; i++) disk(0x3c5a80, -0.62, 0.2 + i * 0.41, -0.35)
+    const old = [0, 1].map((i) => disk(0x3c5a80, 0.84, 0.2 + i * 0.41, -0.2))
+    const fresh = [2, 3].map((i) => disk(AMBER, 0.84, 0.2 + i * 0.41, -0.2))
     room.add(contact(4))
     return (t) => {
       const p = (t * 0.22) % 1
@@ -538,7 +666,7 @@ export async function createScene(canvas, { still = false, onSelect = () => {} }
 
   const scene = new Scene()
   scene.background = new Color()
-  scene.fog = new Fog(0, 34, 70)
+  scene.fog = new Fog(0, 44, 84)
   const camera = new PerspectiveCamera(24, 1, 1, 120)
 
   const ambient = new AmbientLight(0xffffff, 0.2)
@@ -546,7 +674,7 @@ export async function createScene(canvas, { still = false, onSelect = () => {} }
   const sun = new DirectionalLight(0xffffff, 1)
   sun.castShadow = true
   sun.shadow.mapSize.set(2048, 2048)
-  Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 12, bottom: -8, near: 1, far: 50 })
+  Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 15, bottom: -8, near: 1, far: 56 })
   sun.shadow.normalBias = 0.04
   sun.shadow.radius = 4
   scene.add(ambient, hemisphere, sun)
@@ -562,12 +690,12 @@ export async function createScene(canvas, { still = false, onSelect = () => {} }
   const total = COLUMNS * ROOM.width
   const building = new Group()
   scene.add(building)
-  for (let floor = 0; floor <= 2; floor++) building.add(box(total + 0.9, 0.3, ROOM.depth + 0.9, shell, 0, floor * ROOM.height - 0.15, 0.05, 0.1))
+  for (let floor = 0; floor <= FLOORS; floor++) building.add(box(total + 0.9, 0.3, ROOM.depth + 0.9, shell, 0, floor * ROOM.height - 0.15, 0.05, 0.1))
   building.add(box(total + 1.6, 0.14, ROOM.depth + 2.2, shell, 0, -0.24, 0.5, 0.06))
   const divider = standard(0x7d8da2, { roughness: 0.85 })
   for (let c = 0; c <= COLUMNS; c++) {
     const edge = c === 0 || c === COLUMNS
-    building.add(box(edge ? 0.3 : 0.14, 2 * ROOM.height, ROOM.depth, edge ? shell : divider, -total / 2 + c * ROOM.width, ROOM.height, 0, 0.03))
+    building.add(box(edge ? 0.3 : 0.14, FLOORS * ROOM.height, ROOM.depth, edge ? shell : divider, -total / 2 + c * ROOM.width, (FLOORS * ROOM.height) / 2, 0, 0.03))
   }
 
   await breathe()
@@ -610,12 +738,12 @@ export async function createScene(canvas, { still = false, onSelect = () => {} }
   const rooms = []
   for (const [index, id] of ORDER.entries()) {
     await breathe()
-    const upper = index < COLUMNS
+    const storey = FLOORS - 1 - Math.floor(index / COLUMNS)
     const column = index % COLUMNS
     const group = new Group()
-    group.position.set(-total / 2 + (column + 0.5) * ROOM.width, upper ? ROOM.height : 0, 0)
+    group.position.set(-total / 2 + (column + 0.5) * ROOM.width, storey * ROOM.height, 0)
     building.add(group)
-    const back = mesh(new PlaneGeometry(ROOM.width, ROOM.height), walls[(column + (upper ? 0 : 2)) % walls.length], 0, ROOM.height / 2, -ROOM.depth / 2 + 0.05)
+    const back = mesh(new PlaneGeometry(ROOM.width, ROOM.height), walls[(column + (FLOORS - 1 - storey) * 2) % walls.length], 0, ROOM.height / 2, -ROOM.depth / 2 + 0.05)
     const floor = mesh(new PlaneGeometry(ROOM.width - 0.12, ROOM.depth), wood, 0, 0.008, 0)
     floor.rotation.x = -Math.PI / 2
     const bulb = box(2.3, 0.05, 0.14, strip, 0, ROOM.height - 0.34, -0.2, 0.02)
@@ -626,7 +754,7 @@ export async function createScene(canvas, { still = false, onSelect = () => {} }
     group.add(light)
     const content = new Group()
     content.position.z = -0.15
-    if (!upper && id !== 'entrance') content.scale.setScalar(0.88)
+    if (storey < FLOORS - 1 && id !== 'entrance') content.scale.setScalar(0.88)
     group.add(content)
     const move = objects[id](content)
     const target = new Mesh(new BoxGeometry(ROOM.width, ROOM.height, 0.1), new MeshBasicMaterial({ visible: false }))
@@ -639,8 +767,8 @@ export async function createScene(canvas, { still = false, onSelect = () => {} }
   await breathe()
 
   // Roof
-  const roof = 2 * ROOM.height
-  for (const [x, z, size] of [[-10.6, 0.9, 0.42], [-9.2, -0.9, 0.36], [-6.3, 1, 0.4], [-3.4, -0.6, 0.44], [-1.8, 1, 0.33], [1.2, 0.8, 0.42], [10.9, 0.9, 0.44], [9.9, -1, 0.36]]) building.add(...plant(x, roof, z, size))
+  const roof = FLOORS * ROOM.height
+  for (const [x, z, size] of [[-9.2, 0.9, 0.42], [-7.8, -0.9, 0.36], [-5.4, 1, 0.4], [-3, -0.6, 0.44], [-1.6, 1, 0.33], [0.6, 0.8, 0.42], [9.3, 0.9, 0.44]]) building.add(...plant(x, roof, z, size))
   const sign = picture(1400, 280, (c, w, h) => {
     c.fillStyle = '#0a1220'
     c.fillRect(0, 0, w, h)
@@ -653,12 +781,12 @@ export async function createScene(canvas, { still = false, onSelect = () => {} }
     c.textBaseline = 'middle'
     c.fillText('marden melo', 214, 146)
   })
-  building.add(box(6.7, 1.42, 0.24, standard(0x0a1220), 5.6, roof + 1.12, 1.2, 0.08), panel(6.5, 1.3, sign, 5.6, roof + 1.12, 1.33, 1.25))
-  for (const x of [3.2, 8]) building.add(box(0.12, 0.6, 0.12, shell, x, roof + 0.25, 1.2))
-  building.add(box(1.9, 0.75, 1.3, shell, -7.7, roof + 0.37, -0.9, 0.06), box(1.2, 0.5, 1, shell, 0, roof + 0.25, -1.1, 0.06))
+  building.add(box(6.7, 1.42, 0.24, standard(0x0a1220), 4.9, roof + 1.12, 1.2, 0.08), panel(6.5, 1.3, sign, 4.9, roof + 1.12, 1.33, 1.25))
+  for (const x of [2.5, 7.3]) building.add(box(0.12, 0.6, 0.12, shell, x, roof + 0.25, 1.2))
+  building.add(box(1.9, 0.75, 1.3, shell, -6.6, roof + 0.37, -0.9, 0.06), box(1.2, 0.5, 1, shell, -0.4, roof + 0.25, -1.1, 0.06))
 
   // Trees and the light that leaves the building
-  for (const [x, z, s] of [[-15.4, 1.2, 1.25], [-17.6, -2.5, 1.5], [15.2, 0.6, 1.35], [17.8, -2.8, 1.6]]) {
+  for (const [x, z, s] of [[-13.4, 1.2, 1.35], [-16.2, -2.5, 1.75], [13.6, 0.6, 1.5], [16.6, -2.8, 1.85]]) {
     const leaf = standard(0x2f6b3c, { roughness: 0.95 })
     scene.add(cylinder(0.09 * s, 0.14 * s, 2 * s, standard(0x5a4632), x, 0.7 * s, z, 12))
     for (const [dx, dy, dz, r] of [[0, 2.4, 0, 0.95], [0.6, 1.95, 0.2, 0.62], [-0.58, 2.05, -0.1, 0.66], [0.1, 3.05, -0.1, 0.62]]) scene.add(mesh(new SphereGeometry(r * s, 22, 16), leaf, x + dx * s, dy * s, z + dz * s))
@@ -698,7 +826,7 @@ export async function createScene(canvas, { still = false, onSelect = () => {} }
   let measured = 0
   const pointer = new Vector2()
   const drift = new Vector2()
-  const aim = new Vector3(0, 3.5, 0)
+  const aim = new Vector3(0, 5.25, 0)
   const aimNow = aim.clone()
   let distance = 40
   let distanceNow = 0
@@ -735,8 +863,8 @@ export async function createScene(canvas, { still = false, onSelect = () => {} }
       distance = Math.max(wide / (2 * half * camera.aspect), 4.9 / (2 * half)) + ROOM.depth / 2
       if (room) aim.set(room.group.position.x, room.group.position.y + ROOM.height / 2 - 0.6, 0)
     } else {
-      distance = Math.max((total + 5.6) / (2 * half * camera.aspect), 11.2 / (2 * half)) + ROOM.depth / 2
-      aim.set(0, 4.05, 0)
+      distance = Math.max((total + 5.6) / (2 * half * camera.aspect), 15.7 / (2 * half)) + ROOM.depth / 2
+      aim.set(0, 5.2, 0)
     }
     if (!distanceNow) {
       distanceNow = distance

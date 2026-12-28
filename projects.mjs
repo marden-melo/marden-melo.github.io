@@ -139,6 +139,70 @@ Ends within 60 s
   api.frankfurter.dev  examples/server.js:29  fetch  5 s`,
   },
   {
+    id: 'wherelost',
+    npm: 'wherelost',
+    command: 'npx wherelost -- npm run dev',
+    pt: 'README.pt-BR.md',
+    when: {
+      en: 'two people use your app at the same time?',
+      pt: 'duas pessoas usam o app ao mesmo tempo?',
+    },
+    text: {
+      en: 'Many Node.js apps keep the user of each request in an AsyncLocalStorage. If a library loses it on the way, one person can get the data of another, with no error. wherelost shows where that happens and which line lost it.',
+      pt: 'Muitos apps em Node.js guardam o usuário de cada requisição em um AsyncLocalStorage. Se uma biblioteca perde isso no caminho, uma pessoa pode receber os dados de outra, sem erro nenhum. O wherelost mostra onde isso acontece e qual linha perdeu.',
+    },
+    output: `[req-ana] found Customer ana
+[req-ana] found Customer bia
+[req-ana] found Customer caio
+
+wherelost  Node.js 22.24.0
+
+[[Got the context of somebody else]]
+  lost by examples/batch.js:12, when it called examples/server.js:12
+    read at examples/server.js:7, called from examples/server.js:13  2 times`,
+  },
+  {
+    id: 'halfsaved',
+    npm: 'halfsaved',
+    command: 'npx halfsaved -- npm test',
+    pt: 'README.pt-BR.md',
+    when: {
+      en: 'a sale fails halfway?',
+      pt: 'a venda falha no meio?',
+    },
+    text: {
+      en: 'The order is undone, but the points stay. halfsaved runs your Node.js app or your tests and shows what was written outside of the PostgreSQL transaction, with the line. It works with Prisma, Drizzle, Knex, TypeORM and others.',
+      pt: 'O pedido é desfeito, mas os pontos ficam. O halfsaved roda o seu app em Node.js ou os seus testes e mostra o que foi gravado fora da transação do PostgreSQL, com a linha. Funciona com Prisma, Drizzle, Knex, TypeORM e outros.',
+    },
+    output: `halfsaved  Node.js 22.24.0, 3 transactions
+
+[[Written outside of the transaction]]
+  transaction at examples/database.js:8, called from examples/shop.js:8
+    INSERT shop_points  examples/database.js:21
+      called from examples/shop.js:10
+      stayed after the transaction was undone`,
+  },
+  {
+    id: 'pipeproof',
+    npm: 'pipeproof',
+    command: 'npx pipeproof -- node list.js --json',
+    pt: 'README.pt-BR.md',
+    when: {
+      en: 'another program reads your command?',
+      pt: 'outro programa lê a saída do seu comando?',
+    },
+    text: {
+      en: 'In the terminal the list is complete. Through a pipe, only the first 64 KB may arrive, and the command still says that all went well. pipeproof tests your command and shows the line that cuts the output.',
+      pt: 'No terminal, a lista sai inteira. Quando passa para outro programa, podem chegar só os primeiros 64 KB, e o comando ainda diz que deu certo. O pipeproof testa o seu comando e mostra a linha que corta a saída.',
+    },
+    output: `pipeproof  node examples/list.js --json
+214,146 bytes to a file, exit code 0
+
+[[The output is cut when the reader is slow]]
+  65,536 of 214,146 bytes arrived, and the exit code was 0
+  process.exit at examples/list.js:10`,
+  },
+  {
     id: 'upsertmany',
     npm: 'prisma-extension-upsertmany',
     command: 'npm install prisma-extension-upsertmany',
