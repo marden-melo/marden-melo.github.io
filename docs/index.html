@@ -161,7 +161,7 @@ viacep.com.br        not yet       the server chose X25519
         <article id="onhold" role="tabpanel" aria-labelledby="tab-onhold">
           <h3>onhold</h3>
           <p>onhold watches your Node.js app and lists each call to another service that could wait forever, with the file and the line. It can also silence one of them, so you see what a person would see.</p>
-          <p class="soon">Coming to npm soon. The code is already on GitHub.</p>
+          <div class="command"><code tabindex="0">npx onhold-cli -- npm run dev</code><button type="button" hidden data-done="Copied" aria-label="Copy the command: npx onhold-cli -- npm run dev">Copy</button></div>
           <pre class="output" tabindex="0" role="region" aria-label="Result of onhold"><code>onhold  Node.js 24.21.0, 4 calls to 4 services
 
 <b>Can wait forever</b>
@@ -173,7 +173,7 @@ Can wait longer than 60 s
 
 Ends within 60 s
   api.frankfurter.dev  examples/server.js:29  fetch  5 s</code></pre>
-          <p class="links"><a href="https://github.com/marden-melo/onhold">Read the guide</a></p>
+          <p class="links"><a href="https://github.com/marden-melo/onhold">Read the guide</a><a href="https://www.npmjs.com/package/onhold-cli">See on npm</a></p>
         </article>
         <article id="upsertmany" role="tabpanel" aria-labelledby="tab-upsertmany">
           <h3>upsertmany</h3>

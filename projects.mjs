@@ -115,7 +115,8 @@ viacep.com.br        not yet       the server chose X25519
   },
   {
     id: 'onhold',
-    npm: null,
+    npm: 'onhold-cli',
+    command: 'npx onhold-cli -- npm run dev',
     pt: 'README.pt-BR.md',
     when: {
       en: 'a service you use never answers?',
