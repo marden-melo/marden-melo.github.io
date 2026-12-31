@@ -114,6 +114,28 @@ viacep.com.br        not yet       the server chose X25519
 1 of 4 hosts with a post-quantum key exchange.`,
   },
   {
+    id: 'stillcooking',
+    npm: 'stillcooking',
+    command: 'npx stillcooking --leave 1s -- npm run dev',
+    pt: 'README.pt-BR.md',
+    when: {
+      en: 'somebody closes the page while the AI answers?',
+      pt: 'alguém fecha a página enquanto a IA responde?',
+    },
+    text: {
+      en: 'The model writes the whole answer, nobody reads it, and you pay for it. stillcooking runs your Node.js app and shows what goes on after the client has left: calls to an AI, to other services and to the database, for how long, and who asked.',
+      pt: 'O modelo escreve a resposta inteira, ninguém lê, e você paga. O stillcooking roda o seu app em Node.js e mostra o que continua depois que o cliente saiu: chamadas à IA, a outros serviços e ao banco, por quanto tempo e quem pediu.',
+    },
+    output: `The model made 100 tokens, and you pay for them.
+
+stillcooking  Node.js 22.24.0
+
+[[Went on after the client left]]
+  POST /chat  the client left after 1.0 s
+    POST localhost:34413/v1/chat/completions  went on for 4.0 s more, and 1.3 kB more came
+      asked at examples/chat.js:9`,
+  },
+  {
     id: 'onhold',
     npm: 'onhold-cli',
     command: 'npx onhold-cli -- npm run dev',

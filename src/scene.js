@@ -6,14 +6,14 @@ import {
 } from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
-// Three floors of five rooms. The last one is the entrance.
+// Three floors of five rooms.
 const COLUMNS = 5
 const FLOORS = 3
 const ROOM = { width: 4, height: 3.5, depth: 4.2 }
 const ORDER = [
   'lastorders', 'daylater', 'whoknows', 'hangup', 'kyberscope',
   'onhold', 'wherelost', 'halfsaved', 'pipeproof', 'upsertmany',
-  'maquininha', 'pagou', 'cnpj-com-letra', 'notinha', 'entrance',
+  'maquininha', 'pagou', 'cnpj-com-letra', 'notinha', 'stillcooking',
 ]
 const AMBER = 0xffb547
 const MOON = 0x8db9e2
@@ -626,15 +626,59 @@ const objects = {
     }
   },
 
-  entrance(room) {
+  stillcooking(room) {
+    // The pots boil, the table is set, and the customer has left.
+    room.position.x = 0.32
+    const steel = standard(0xc9d7e6, { metalness: 0.6, roughness: 0.3 })
     const dark = standard(0x18263b, { metalness: 0.4, roughness: 0.35 })
-    const glass = new MeshStandardMaterial({ color: 0xffdca8, emissive: 0xffc97d, emissiveIntensity: 0.32, transparent: true, opacity: 0.42, roughness: 0.1 })
-    for (const x of [-0.62, 0.62]) {
-      room.add(box(1.18, 2.5, 0.07, dark, x, 1.25, -0.4, 0.03), box(0.98, 2.28, 0.09, glass, x, 1.25, -0.39, 0.02))
-      room.add(box(0.05, 0.5, 0.09, glow(AMBER, 0.6), x * 0.24, 1.2, -0.3, 0.02))
+    room.add(box(1.75, 1.05, 0.95, standard(0xdfe7f0, { roughness: 0.4 }), -0.85, 0.53, -1, 0.06), box(1.8, 0.07, 1, dark, -0.85, 1.08, -1, 0.03), contact(4.2))
+    room.add(box(1.15, 0.55, 0.04, glow(0xff9d3b, 0.8), -0.85, 0.52, -0.52, 0.04), box(1.25, 0.05, 0.08, steel, -0.85, 0.88, -0.49, 0.02))
+    for (let i = 0; i < 4; i++) {
+      const knob = cylinder(0.05, 0.05, 0.05, dark, -1.4 + i * 0.37, 0.99, -0.52, 20)
+      knob.rotation.x = Math.PI / 2
+      room.add(knob)
     }
-    room.add(box(1.9, 0.05, 1.1, standard(0x31445f, { roughness: 0.95 }), 0, 0.03, 0.55, 0.02))
-    for (const x of [-1.55, 1.55]) room.add(...plant(x, 0, 0.1, 0.42))
+    room.add(box(1.5, 0.4, 0.75, steel, -0.85, 2.75, -1.1, 0.08), box(0.5, 0.5, 0.4, steel, -0.85, 3.1, -1.2, 0.04))
+    const flames = []
+    const pot = (x, size, color) => {
+      const group = new Group()
+      const body = standard(color, { metalness: 0.25, roughness: 0.35 })
+      group.add(cylinder(size, size * 0.94, size * 1.15, body, 0, size * 0.6, 0))
+      for (const side of [-1, 1]) group.add(box(size * 0.35, 0.05, 0.1, dark, side * size * 1.1, size * 0.85, 0, 0.02))
+      const lid = new Group()
+      lid.add(cylinder(size * 0.92, size * 1.04, 0.06, body, 0, 0.03, 0), mesh(new SphereGeometry(0.05, 16, 16), dark, 0, 0.1, 0))
+      lid.position.y = size * 1.18
+      group.add(lid)
+      group.position.set(x, 1.17, -1)
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2
+        const flame = mesh(new ConeGeometry(0.035, 0.11, 10), glow(AMBER, 2.4), x + Math.cos(a) * size * 0.8, 1.15, -1 + Math.sin(a) * size * 0.8)
+        flame.castShadow = false
+        flames.push(flame)
+        room.add(flame)
+      }
+      room.add(group)
+      return lid
+    }
+    const lids = [pot(-1.25, 0.3, AMBER), pot(-0.42, 0.24, 0x2f6fa8)]
+    const steam = [...Array(9)].map((_, i) => {
+      const puff = mesh(new SphereGeometry(0.13, 14, 12), new MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, roughness: 1, depthWrite: false }))
+      puff.castShadow = puff.receiveShadow = false
+      room.add(puff)
+      return { puff, x: i % 2 ? -0.42 : -1.25, phase: i / 9 }
+    })
+    const cloth = standard(CHALK, { roughness: 0.85 })
+    room.add(cylinder(0.62, 0.62, 0.06, cloth, 0.95, 0.92, 0.25, 48), cylinder(0.05, 0.05, 0.9, dark, 0.95, 0.45, 0.25, 16), cylinder(0.3, 0.34, 0.05, dark, 0.95, 0.03, 0.25))
+    room.add(cylinder(0.27, 0.2, 0.035, standard(0x8db9e2, { roughness: 0.3 }), 0.95, 0.97, 0.3), cylinder(0.06, 0.05, 0.2, steel, 1.28, 1.05, 0.08, 20))
+    for (const x of [0.59, 1.31]) room.add(box(0.03, 0.02, 0.3, steel, x, 0.96, 0.32, 0.008))
+    // Pushed back, as when somebody leaves in a hurry.
+    const chair = new Group()
+    const seat = standard(0xe0703a, { roughness: 0.8 })
+    chair.add(box(0.5, 0.07, 0.48, seat, 0, 0.55, 0, 0.03), box(0.5, 0.6, 0.06, seat, 0, 0.92, -0.22, 0.03))
+    for (const x of [-0.2, 0.2]) for (const z of [-0.19, 0.19]) chair.add(box(0.05, 0.55, 0.05, dark, x, 0.27, z, 0.015))
+    chair.position.set(1.42, 0, -0.75)
+    chair.rotation.y = -0.75
+    room.add(chair)
     const cat = new Group()
     const fur = standard(0x2a2f3a, { roughness: 0.9 })
     cat.add(mesh(new CapsuleGeometry(0.13, 0.2, 6, 16), fur, 0, 0.2, 0), mesh(new SphereGeometry(0.12, 20, 20), fur, 0, 0.47, 0.05))
@@ -644,10 +688,23 @@ const objects = {
     tail.add(mesh(new TubeGeometry(curve, 24, 0.032, 10), fur))
     tail.position.set(0.06, 0.08, -0.05)
     cat.add(tail)
-    cat.position.set(0.85, 0.05, 0.85)
-    cat.rotation.y = -0.35
+    cat.position.set(-0.2, 0, 0.95)
+    cat.rotation.y = 0.3
     room.add(cat)
-    return (t) => (tail.rotation.y = Math.sin(t * 1.4) * 0.35)
+    return (t) => {
+      tail.rotation.y = Math.sin(t * 1.4) * 0.35
+      lids.forEach((lid, i) => {
+        lid.rotation.z = Math.sin(t * 17 + i * 2) * 0.035
+        lid.rotation.x = Math.cos(t * 13 + i) * 0.03
+      })
+      flames.forEach((flame, i) => flame.scale.setScalar(0.85 + Math.sin(t * 9 + i * 1.7) * 0.25))
+      steam.forEach(({ puff, x, phase }) => {
+        const p = (t * 0.22 + phase) % 1
+        puff.position.set(x + Math.sin(t * 0.9 + phase * 20) * 0.1 * p, 1.65 + p * 0.95, -0.9)
+        puff.scale.setScalar(0.5 + p * 1.3)
+        puff.material.opacity = Math.sin(p * Math.PI) * 0.34
+      })
+    }
   },
 }
 
@@ -754,7 +811,7 @@ export async function createScene(canvas, { still = false, onSelect = () => {} }
     group.add(light)
     const content = new Group()
     content.position.z = -0.15
-    if (storey < FLOORS - 1 && id !== 'entrance') content.scale.setScalar(0.88)
+    if (storey < FLOORS - 1) content.scale.setScalar(0.88)
     group.add(content)
     const move = objects[id](content)
     const target = new Mesh(new BoxGeometry(ROOM.width, ROOM.height, 0.1), new MeshBasicMaterial({ visible: false }))
@@ -942,7 +999,7 @@ export async function createScene(canvas, { still = false, onSelect = () => {} }
     const area = canvas.getBoundingClientRect()
     pointer.set(((event.clientX - area.left) / area.width) * 2 - 1, ((event.clientY - area.top) / area.height) * 2 - 1)
     hovered = under(event)
-    canvas.style.cursor = hovered && hovered !== 'entrance' ? 'pointer' : ''
+    canvas.style.cursor = hovered ? 'pointer' : ''
   })
   canvas.addEventListener('pointerleave', () => {
     pointer.set(0, 0)
@@ -950,7 +1007,7 @@ export async function createScene(canvas, { still = false, onSelect = () => {} }
   })
   canvas.addEventListener('click', (event) => {
     const id = under(event)
-    if (id && id !== 'entrance') onSelect(id)
+    if (id) onSelect(id)
   })
   new ResizeObserver(frameRooms).observe(canvas)
   theme('night')
