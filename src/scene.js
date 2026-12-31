@@ -6,7 +6,7 @@ import {
 } from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
-// Three floors of five rooms.
+// Three floors of five rooms, and one tool on the roof.
 const COLUMNS = 5
 const FLOORS = 3
 const ROOM = { width: 4, height: 3.5, depth: 4.2 }
@@ -15,6 +15,7 @@ const ORDER = [
   'onhold', 'wherelost', 'halfsaved', 'pipeproof', 'upsertmany',
   'maquininha', 'pagou', 'cnpj-com-letra', 'notinha', 'stillcooking',
 ]
+const ON_ROOF = 'midsentence'
 const AMBER = 0xffb547
 const MOON = 0x8db9e2
 const CHALK = 0xedf2f7
@@ -706,6 +707,56 @@ const objects = {
       })
     }
   },
+
+  // A sign that writes a sentence, stops in the middle of it, and says that all went well.
+  midsentence(room) {
+    const steel = standard(0x31445f, { metalness: 0.4, roughness: 0.4 })
+    const lines = ['The report is ready.', 'Do not publ']
+    const whole = lines.join('').length
+    const write = (letters, hasCursor) => (c, w, h) => {
+      c.fillStyle = '#0a1220'
+      c.fillRect(0, 0, w, h)
+      c.font = '500 104px Onest'
+      c.textBaseline = 'middle'
+      let left = letters
+      let end = [70, 118]
+      lines.forEach((line, i) => {
+        if (i && left <= 0) return
+        const part = line.slice(0, Math.max(0, left))
+        left -= line.length
+        c.fillStyle = i ? '#ffb547' : '#edf2f7'
+        c.fillText(part, 70, 118 + i * 136)
+        end = [70 + c.measureText(part).width, 118 + i * 136]
+      })
+      if (hasCursor) {
+        c.fillStyle = '#ffb547'
+        c.fillRect(end[0] + 14, end[1] - 54, 12, 104)
+      }
+      if (letters < whole) return
+      c.fillStyle = '#7fe0a3'
+      c.beginPath()
+      c.arc(w - 330, 256, 17, 0, Math.PI * 2)
+      c.fill()
+      c.font = '700 66px "JetBrains Mono"'
+      c.fillText('200 OK', w - 290, 258)
+    }
+    const text = picture(1160, 372, write(whole, true))
+    room.add(box(5.3, 1.78, 0.22, steel, 0, 1.2, 0, 0.08), panel(5.08, 1.63, text, 0, 1.2, 0.12, 1.15), contact(5.6, 2.4))
+    for (const x of [-1.9, 1.9]) {
+      room.add(box(0.14, 0.5, 0.14, steel, x, 0.22, 0, 0.03), box(0.5, 0.07, 0.9, steel, x, 0.035, 0, 0.03))
+      room.add(box(0.08, 0.08, 0.75, steel, x, 2.16, 0.3, 0.02), box(0.42, 0.09, 0.2, glow(0xffcf8a, 1.4), x, 2.13, 0.68, 0.03))
+    }
+    let known = ''
+    return (t) => {
+      const now = t % 9
+      const letters = Math.min(whole, Math.floor(now * 9))
+      const hasCursor = letters < whole || now % 1 < 0.55
+      const state = `${letters} ${hasCursor}`
+      if (state === known) return
+      known = state
+      text.redraw(write(letters, hasCursor))
+    }
+  },
 }
 
 function plant(x, y, z, size) {
@@ -825,7 +876,22 @@ export async function createScene(canvas, { still = false, onSelect = () => {} }
 
   // Roof
   const roof = FLOORS * ROOM.height
-  for (const [x, z, size] of [[-9.2, 0.9, 0.42], [-7.8, -0.9, 0.36], [-5.4, 1, 0.4], [-3, -0.6, 0.44], [-1.6, 1, 0.33], [0.6, 0.8, 0.42], [9.3, 0.9, 0.44]]) building.add(...plant(x, roof, z, size))
+  {
+    const group = new Group()
+    group.position.set(-3.4, roof, 0)
+    building.add(group)
+    const light = new PointLight(0xffc583, 20, 6.4, 1.7)
+    light.position.set(0, 2.3, 2)
+    const content = new Group()
+    content.position.z = 1.1
+    const target = new Mesh(new BoxGeometry(5.6, 2.4, 0.1), new MeshBasicMaterial({ visible: false }))
+    target.position.set(0, 1.2, ROOM.depth / 2)
+    target.userData.id = ON_ROOF
+    group.add(light, content, target)
+    const move = objects[ON_ROOF](content)
+    rooms.push({ id: ON_ROOF, group, light, move, target, clock: 4, level: 1, content })
+  }
+  for (const [x, z, size] of [[-9.2, 0.9, 0.42], [-7.8, -0.9, 0.36], [0.5, 0.8, 0.42], [9.3, 0.9, 0.44]]) building.add(...plant(x, roof, z, size))
   const sign = picture(1400, 280, (c, w, h) => {
     c.fillStyle = '#0a1220'
     c.fillRect(0, 0, w, h)

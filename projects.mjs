@@ -114,6 +114,28 @@ viacep.com.br        not yet       the server chose X25519
 1 of 4 hosts with a post-quantum key exchange.`,
   },
   {
+    id: 'midsentence',
+    npm: 'midsentence',
+    command: 'npx midsentence --cut 30 -- npm run dev',
+    pt: 'README.pt-BR.md',
+    when: {
+      en: 'the AI stops in the middle of an answer?',
+      pt: 'a IA para no meio da resposta?',
+    },
+    text: {
+      en: 'Half an answer arrives like a whole one, with a 200. midsentence runs your Node.js app, finds the answers that were cut, and shows if the app used them as if they were complete. It can also make the model stop early, to test it.',
+      pt: 'Meia resposta chega igual a uma inteira, com 200. O midsentence roda o seu app em Node.js, acha as respostas que foram cortadas e mostra se o app usou como se estivessem completas. Ele também faz o modelo parar antes, para você testar.',
+    },
+    output: `200: Revenue fell 4%. The report is ready.
+
+midsentence  Node.js 22.24.0, 1 AI answer
+
+[[Used as if it were complete]]
+  GET /summary  pretend-1 got to the limit of 7 tokens, after 37 characters
+    the app answered 200 to its client, with no sign of it
+    asked at examples/summary.js:9`,
+  },
+  {
     id: 'stillcooking',
     npm: 'stillcooking',
     command: 'npx stillcooking --leave 1s -- npm run dev',
